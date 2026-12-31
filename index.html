@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script>const configuration={"documents":["P5XYMO35.png","icon-192.png","icon-512.png","icon-maskable-512.png"],"hasStyles":true,"host":"https://mgkaas2020.github.io/ershad-agriculture","lease":"eyJmIjoiZmlsZS0wMU1CME5CVzFRRlI5OTUwVEY1OFlHQkMwMCIsInIiOiJmaWxlcmV2aXNpb24tMDFNQjY4WEpNVEVYOTNINDJYUjJLM0pOTk4iLCJvIjoidXNlci0wMU04MTBNRTBGUFc0NEpYWUhHMzJFTTY3UiIsInUiOiJ1c2VyLTAxTTgxME1FMEZQVzQ0SlhZSEczMkVNNjdSIiwibSI6ImxhcmdlLXBheWxvYWRzL3VzZXItMDFNODEwTUUwRlBXNDRKWFlIRzMyRU02N1IvaG9zdGVkLWZpbGUvZmlsZS0wMU1CME5CVzFRRlI5OTUwVEY1OFlHQkMwMC9iZTE1MThiNjY1OGEyZjk1NzFlMGFhMGMxYjE4NDllOThkZjY4ZDRhNTlkYmQ4ODhmNTZlYzk2YWE0ZGI2MDM0IiwiaSI6MTc5ODcyODM5OCwiZSI6MTc5ODcyODQ1OH0.i1iElIKIZ1s6q6AyIQ1Qsub0WlDiMIHkMf3H76PIb6c","origin":"https://mgkaas2020.github.io","styleAssets":[]};
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script>const configuration={"documents":["P5XYMO35.png","icon-192.png","icon-512.png","icon-maskable-512.png"],"hasStyles":true,"host":"https://mgkaas2020.github.io/ershad-agriculture","lease":"eyJmIjoiZmlsZS0wMU1CME5CVzFRRlI5OTUwVEY1OFlHQkMwMCIsInIiOiJmaWxlcmV2aXNpb24tMDFNQjZQWUI1SkQ2NzAzRTA0QUI2MjFKOTMiLCJvIjoidXNlci0wMU04MTBNRTBGUFc0NEpYWUhHMzJFTTY3UiIsInUiOiJ1c2VyLTAxTTgxME1FMEZQVzQ0SlhZSEczMkVNNjdSIiwibSI6ImxhcmdlLXBheWxvYWRzL3VzZXItMDFNODEwTUUwRlBXNDRKWFlIRzMyRU02N1IvaG9zdGVkLWZpbGUvZmlsZS0wMU1CME5CVzFRRlI5OTUwVEY1OFlHQkMwMC83ODlhMmRjMTAxOGE1NjcxMDk3YjdiN2VmOGMwYjUyODAxNTMyZGM2NTdiYmQzMWJiNjYxNmE1YTdkZGVhZGM4IiwiaSI6MTc5ODc0Mjk1NSwiZSI6MTc5ODc0MzAxNX0.fELomQoIsDXlHKWJzOCIyAYVCYXDZUhABedj_PYfZdk","origin":"https://mgkaas2020.github.io","styleAssets":[]};
 (() => {
  let lease = configuration.lease;
  const started = performance.now();
@@ -283,7 +283,7 @@
  window.instinctFile = Object.freeze({initialRoute: decodeURIComponent(location.hash.slice(1) || '/'), route: path => {if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) send('route',path);}, asset: assetURL, request, live});
  const loadStyles = async () => {
    if (!configuration.hasStyles) return;
-   const requested = window.fetch('main.css');
+   const requested = window.fetch('app-20261231.css');
    // The gateway names the files main.css loads, so they are on their way before the stylesheet has arrived. They are asked for after the script and the stylesheet, which a browser that sends six requests at a time would otherwise hold behind them. The stylesheet waits on these same fetches, and a failed one fails it as before; the catch only keeps that failure from being reported twice.
    for (const name of configuration.styleAssets || []) styleAsset(new URL(name, configuration.host + '/').href).catch(() => {});
    const response = await requested;
@@ -372,13 +372,13 @@
  let scriptAttempts = 0;
  const loadScript = () => {
    const script = document.createElement('script');
-   script.src = assetURL('main.js'); script.crossOrigin = 'anonymous';
+   script.src = assetURL('app-20261231.js'); script.crossOrigin = 'anonymous';
    script.onload = () => { void waitForContent().then(() => { if (document.documentElement.hasAttribute('data-instinct-full-screen')) send('full-screen', null); send('ready', null); metric('ready'); if (!nativeHost) watchHeight(); }).catch(() => send('load-failed', null)); };
    script.onerror = () => { script.remove(); if (++scriptAttempts < 3) setTimeout(loadScript, 1000 * scriptAttempts); else send('load-failed', null); };
    document.body.append(script);
  };
  const preload = document.createElement('link');
- preload.rel = 'preload'; preload.as = 'script'; preload.crossOrigin = 'anonymous'; preload.href = assetURL('main.js');
+ preload.rel = 'preload'; preload.as = 'script'; preload.crossOrigin = 'anonymous'; preload.href = assetURL('app-20261231.js');
  document.head.append(preload);
  void loadStyles().then(loadScript).catch(() => send('load-failed', null));
  send('handshake', null);
